@@ -1,8 +1,8 @@
 #JSF 2.2: View Action#
 
-JSF 2.2 introduced a new ViewAction feature, which had been existed in Seam 2 and Seam 3 for a long time.
+JSF 2.2 introduced a new *view action* feature, which had been existed in Seam 2 and Seam 3 for a long time.
 
-In fact, JSF 2.2 copied the Seam 3 ViewAction exactly.
+In fact, JSF 2.2 copied the Seam 3 *view action* exactly.
 
 
 ##An example
@@ -42,7 +42,7 @@ public class ViewActionBean {
 
 </pre>
 
-Create a facelets view and use a viewaction to invoke the *init* method.
+Create a facelets view and use a view action to invoke the *init* method.
 
 <pre>
 &lt;!DOCTYPE html>
@@ -67,13 +67,13 @@ Create a facelets view and use a viewaction to invoke the *init* method.
 
 I created two empty views, page1.xhtml and page2.xhtml for test purpose.
 
-Run this project on Glassfish4, go to (http://localhost:8080/ee7-sandbox/viewAction.faces)[http://localhost:8080/ee7-sandbox/viewAction.faces]. It will switch to "page1", and if you add a *flag=page2* paramenter, (http://localhost:8080/ee7-sandbox/viewAction.faces?flag=page2)[http://localhost:8080/ee7-sandbox/viewAction.faces?flag=page2], it will redirect to page2 view.
+Run this project on Glassfish4, go to [http://localhost:8080/ee7-sandbox/viewAction.faces](http://localhost:8080/ee7-sandbox/viewAction.faces). It will switch to "page1", and if you append a *flag=page2* parameter, [http://localhost:8080/ee7-sandbox/viewAction.faces?flag=page2](http://localhost:8080/ee7-sandbox/viewAction.faces?flag=page2), it will redirect to page2 view.
 
-As you need see, there are some difference between view action and preRenderView event listener, view action has some advantage which is not available in preRenderView event listener.
+As you see, there are some difference between view action and *preRenderView* event listener, view action has some advantage which is not available in *preRenderView* event listener.
 
-1. view action is a generic JSF action, it has navigation capability, preRenderView has not.
+1. view action is a generic JSF action, it has navigation capability, *preRenderView* has not.
 
-2. by default, view action does not execute on postback phase, but preRenderView event listener you have to code to avoid it like this in your method.
+2. by default, view action does not execute on postback phase, but *preRenderView* event listener you have to code to avoid it like this in your method.
 
  <pre>
   if(!FacesContext.getCurrentInstance().isPostback()){
@@ -81,23 +81,23 @@ As you need see, there are some difference between view action and preRenderView
   }
  </pre>
 
-3. By default view action will executed in *INVOKE_APPLICATION* phase, it has a *immediate* attribute as other action in JSF, if it is true it can provides a shortcut of the lifecycle and execute the action method in *APPLY_REQUEST_VALUES*.
+3. By default view action will be executed in *INVOKE_APPLICATION* phase, it has a *immediate* attribute as other actions in JSF, if it is true it can provides a shortcut of the lifecycle and executes the action method in *APPLY_REQUEST_VALUES* phase.
 
 4. view action also provides a *phase* attribute which can specify the JSF phase you are going to execute the action.
 
 ## Before JSF 2.2
 
-Before JSF 2.2, you have some alternative for the view action.
+Before JSF 2.2, you have some alternatives for the view action.
 
-1. Seam 3 Faces invent view action, of course provides the view action feature.
+1. Seam 3 Faces invented view action, of course it provides the view action feature. 
 
-2. Prettyfaces also provides a similar feature, which is called url action.
+2. [Prettyfaces](http://ocpsoft.org/prettyfaces/) also provides similar features, which is called url action.
 
  <pre>
  &lt;url-mapping id="viewAction" outbound="true">
-	&lt;pattern value="/viewAction" />
-	&lt;view-id value="/viewAction.xhtml" />
-	&lt;action>#{viewActionBean.init()}&lt;/action>
+ 	&lt;pattern value="/viewAction" />
+ 	&lt;view-id value="/viewAction.xhtml" />
+ 	&lt;action>#{viewActionBean.init()}&lt;/action>
  &lt;/url-mapping>
  </pre>
 
