@@ -73,7 +73,7 @@ As you see, there are some difference between view action and *preRenderView* ev
 
 1. view action is a generic JSF action, it has navigation capability, *preRenderView* has not.
 
-2. by default, view action does not execute on postback phase, but *preRenderView* event listener you have to code to avoid it like this in your method.
+2. by default, view action will not be executed on *postback* phase, but *preRenderView* event listener you have to code and overcome it like the following in your method.
 
  <pre>
   if(!FacesContext.getCurrentInstance().isPostback()){
@@ -101,7 +101,7 @@ Before JSF 2.2, you have some alternatives for the view action.
  &lt;/url-mapping>
  </pre>
 
- By default, the action is executed after RESTORE_VIEW and before *APPLY_REQUEST_VALUES*, which is slightly different from the view action.
+ By default, the action is executed after *RESTORE_VIEW* and before *APPLY_REQUEST_VALUES*, which is slightly different from the view action.
 
 
 ## The sample codes
@@ -109,3 +109,5 @@ Before JSF 2.2, you have some alternatives for the view action.
 The sample codes is hosted on my github.com account, check out the codes and play it yourself.
 
 [https://github.com/hantsy/ee7-sandbox](https://github.com/hantsy/ee7-sandbox)
+
+I assume you have installed [Glassfish 4](http://glassfish.java.net) and the latest [Oracle Java 7](http://java.oracle.com) and [NetBeans IDE](http://www.netbeans.org) 7.4 which has good Java EE 7 development support.
