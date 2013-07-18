@@ -4,7 +4,7 @@ CDI 1.0 was part of Java EE 6, it is the standard Dependency Injection specifica
 
 In the package *javax.faces.bean*, there are several annotations provided.
 
-You can annotate your JSF backend bean with annotation *@ManagedBean* and put it in a reasonable scope(*@ApplicationScoped*, *@RequestScoped*, *@SessionScoped*, *@ViewScoped*, *@NoneSopced*). 
+You can annotate your JSF backend bean with annotation *@ManagedBean* and put it in a reasonable scope( *@ApplicationScoped*, *@RequestScoped*, *@SessionScoped*, *@ViewScoped*, *@NoneSopced*). 
 
 <pre>
 @ManagedBean(name="foo")
@@ -22,7 +22,7 @@ When you are using Java EE 6, you may be confused about the JSF IOC and CDI, we 
 
 CDI provides a complete list of scope definition for Java EE platform, including *@ApplicationScoped*, *@RequestScoped*, *@SessionScoped*, *@ConversationScoped*, which can be found in the package *javax.enterprise.context*. They are very similar with JSF defined, the difference is JSF has a specific *@ViewScoped*, and CDI provides a *@ConversationScoped* which is designated for JSF.
 
-Some third party projects such as JBoss Seam 3, Apache MyFaces CODI etc are born and try to fill the gap between CDI and JSF. In JBoss Seam 3, you can use CDI beans/scopes freely as JSF backend beans. Apache MyFaces CODI provides more, it mapped all JSF scopes to CDI scopes internally which allow you use JSF scopes but it is processed by CDI container, and redesigned a new powerful Conversation which support conversation group, multi conversation, nested conversation etc, and provides some extra scopes, such as *@ViewAccessScoped*, Window scope etc.
+Some third party projects such as [JBoss Seam 3](http://seamframework.org/), [Apache MyFaces CODI](http://myfaces.apache.org/extensions/cdi/index.html) etc are born and try to fill the gap between CDI and JSF. In JBoss Seam 3, you can use CDI beans/scopes freely as JSF backend beans. Apache MyFaces CODI provides more, it mapped all JSF scopes to CDI scopes internally which allow you use JSF scopes but it is processed by CDI container, and redesigned a new powerful Conversation which support conversation group, multi conversation, nested conversation etc, and provides some extra scopes, such as *@ViewAccessScoped*, Window scope etc.
 
 But develops always dream JSF specification can reuse the effort from CDI export group. This became true in Java EE 7 finally after a 4-years long waiting.
 
