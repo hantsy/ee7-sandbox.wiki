@@ -47,8 +47,8 @@ Create a facelets view and use a view action to invoke the *init* method.
 <pre>
 &lt;!DOCTYPE html>
 &lt;html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="http://java.sun.com/jsf/html" 
-      xmlns:f="http://java.sun.com/jsf/core">
+      xmlns:h="http://xmlns.jcp.org/jsf/html" 
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
     &lt;f:view>
         &lt;f:metadata>
             &lt;f:viewParam name="flag" value="#{viewActionBean.flag}"/>

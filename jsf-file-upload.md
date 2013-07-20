@@ -59,6 +59,6 @@ You can easily get the uploaded file info from *Part* API.
 
 NOTE: The *getName* method will return the client id, and *getSubmittedFileName* returns the original file name.
 
-Uploaded file content can be read from the *getInputStream* method.
+Uploaded file content can be read through the *getInputStream* method.
 
 
