@@ -1,7 +1,7 @@
 #JSF 2.2: Theme Support#
 
 
-[Richfaces](http://www.jboss.org/projects/richfaces) and [Primefaces](http://www.primefaces.org) has theme support, it is an attractive feature of the skin-able JSF components projects. 
+[Richfaces](http://www.jboss.org/projects/richfaces) and [Primefaces](http://www.primefaces.org) have theme support, it is an attractive feature of the skin-able JSF components projects. 
 
 JSF 2.2 introduces a new feature named *Resource Library Contracts* which supports to apply different resources(css and js) and facelets template at runtime.
 
@@ -88,7 +88,7 @@ The content of */contracts/alternative/template.xhtml* is similar, only the css 
 &lt;/html>
 </pre>
 
-In your facelets template file, you can reuse the *contracts* template.
+In your facelets template file, you can use the *contracts* template directly. NOTE: The template path is */template.xhtml*.
 
 <pre>
 &lt;ui:composition xmlns="http://www.w3.org/1999/xhtml"
@@ -107,7 +107,7 @@ In your facelets template file, you can reuse the *contracts* template.
 &lt;/ui:composition>
 </pre>
 
-In JSF 2.2, *f:view* added an attribute *contracts* to apply the specified *contracts* name, *default* and *alternative* in this project.
+In JSF 2.2, a new attribute *contracts* was added to *f:view* which can specify the specified *contracts* name, *default* and *alternative* in this project.
 
 You can switch to the *contracts* dynamically through a backend bean.
 
@@ -133,7 +133,7 @@ You can switch to the *contracts* dynamically through a backend bean.
 &lt;/ui:composition>
 </pre>
 
-In the template file, use two *h:commandButton* to switch the *contracts* dynamically.
+In the template file, use two *h:commandButton* buttons to switch the *contracts* dynamically.
 
 <pre>
 @Named
@@ -197,9 +197,9 @@ Unfortunately, JSF 2.2 does not support EL as the value of  *contracts* in *face
 &lt;/contract-mapping>
 </pre>
 
-This could be supported in further version.
+This could be supported in a future version.
 
-NOTE: In order to demonstrate the usage of *Resources Library Contracts*, I only changed the background  color style in the css file. In the real world application, it could be much difference.
+NOTE: In order to demonstrate the usage of *Resources Library Contracts*, I only changed the background  color style in the css file. In the real world application, it could be much difference. For example, you use different css and layout for before and after login case.
 
 Check out the complete codes from my github.com, and play it yourself.
 
