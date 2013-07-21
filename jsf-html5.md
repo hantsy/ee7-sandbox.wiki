@@ -103,7 +103,7 @@ Or use a *f:passThroughAttributes* nested in the *inputText* component, it can a
 In backend bean, a Map is declared.
 
 <pre>
-private Map<String, String> attrs = new HashMap<String, String>();
+private Map&lt;String, String> attrs = new HashMap&lt;String, String>();
 
 @PostConstruct
 public void init() {
@@ -127,11 +127,11 @@ Currently only [Opera](http://www.opera.com) supports all elements in this post.
 
 The following is the result of HTML 5 *required* attribute valuation. 
 
-![the required true displayed in opera](jsf-html5-required-opera.png)
+![the required true displayed in opera](https://github.com/hantsy/ee7-sandbox/wiki/jsf-html5-required-opera.png)
 
 This is the the whole form displayed in Opera.
 
-![the required true displayed in opera](jsf-html5-opera.png)
+![the required true displayed in opera](https://github.com/hantsy/ee7-sandbox/wiki/jsf-html5-opera.png)
 
 In Firefox, the *range*, *number*, *date* are not rendered, plain input text instead.
 
