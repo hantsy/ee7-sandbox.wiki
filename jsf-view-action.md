@@ -1,16 +1,13 @@
 #JSF 2.2: View Action#
 
-JSF 2.2 introduced a new *view action* feature, which had been existed in Seam 2 and Seam 3 for a long time.
+JSF 2.2 introduced a new *view action* feature, which had been existed in JBoss Seam 2 and Seam 3 for a long time.
 
 In fact, JSF 2.2 copied the Seam 3 *view action* exactly.
 
 
 ##An example
 
-We have *preRenderView* event listener to load resource for view, why we need view action?
-
 An example is better than thousands of words.
-
 
 <pre>
 @Model
@@ -69,11 +66,23 @@ I created two empty views, page1.xhtml and page2.xhtml for test purpose.
 
 Run this project on Glassfish4, go to [http://localhost:8080/ee7-sandbox/viewAction.faces](http://localhost:8080/ee7-sandbox/viewAction.faces). It will switch to "page1", and if you append a *flag=page2* parameter, [http://localhost:8080/ee7-sandbox/viewAction.faces?flag=page2](http://localhost:8080/ee7-sandbox/viewAction.faces?flag=page2), it will redirect to page2 view.
 
+We have *preRenderView* event listener to load resource for view, why we need view action?
+
 As you see, there are some difference between view action and *preRenderView* event listener, view action has some advantage which is not available in *preRenderView* event listener.
 
 1. view action is a generic JSF action, it has navigation capability, *preRenderView* has not.
 
-2. by default, view action will not be executed on *postback* phase, but *preRenderView* event listener you have to code and overcome it like the following in your method.
+ In *preRenderView* listener method, you have to use JSF API to navigate to a different view explicitly.
+ 
+ <pre>
+ if("page2".equals(flag)){
+            ConfigurableNavigationHandler handler=(ConfigurableNavigationHandler)  
+                    FacesContext.getCurrentInstance().getApplication().getNavigationHandler();      
+            handler.performNavigation("page2");
+ }
+ </pre>
+
+2. by default, view action will not be executed on *postback* phase, but  in *preRenderView* event listener you have to code and overcome it by the following like code in your method.
 
  <pre>
   if(!FacesContext.getCurrentInstance().isPostback()){
@@ -81,7 +90,7 @@ As you see, there are some difference between view action and *preRenderView* ev
   }
  </pre>
 
-3. By default view action will be executed in *INVOKE_APPLICATION* phase, it has a *immediate* attribute as other actions in JSF, if it is true it can provides a shortcut of the lifecycle and executes the action method in *APPLY_REQUEST_VALUES* phase.
+3. By default view action will be executed in *INVOKE_APPLICATION* phase, it has a *immediate* attribute as other actions in JSF, if it is true it can provides a shortcut of the JSF request lifecycle and executes the action method in *APPLY_REQUEST_VALUES* phase.
 
 4. view action also provides a *phase* attribute which can specify the JSF phase you are going to execute the action.
 
@@ -111,3 +120,5 @@ The sample codes is hosted on my github.com account, check out the codes and pla
 [https://github.com/hantsy/ee7-sandbox](https://github.com/hantsy/ee7-sandbox)
 
 I assume you have installed [Glassfish 4](http://glassfish.java.net) and the latest [Oracle Java 7](http://java.oracle.com) and [NetBeans IDE](http://www.netbeans.org) 7.4 which has good Java EE 7 development support.
+
+*NOTE: There is a know issue of JSF reference implementation Mojarra 2.2.0, which can not recognize the newest facelet taglib namespace, http://xmlns.jcp.org/jsf. This issue is fixed in Mojarra 2.2.1, you can get a copy from Maven central repository or [Glassfish website](http://www.glassfish.org).*

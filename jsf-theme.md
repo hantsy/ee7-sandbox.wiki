@@ -199,7 +199,7 @@ Unfortunately, JSF 2.2 does not support EL as the value of  *contracts* in *face
 
 This could be supported in a future version.
 
-NOTE: In order to demonstrate the usage of *Resources Library Contracts*, I only changed the background  color style in the css file. In the real world application, it could be much difference. For example, you use different css and layout for before and after login case.
+NOTE: In order to demonstrate the usage of *Resources Library Contracts*, I only changed the background  color style in the css file. In the real world application, it could be much difference. For example, you can use different css and layout for before and after login cases.
 
 Check out the complete codes from my github.com, and play it yourself.
 
