@@ -7,7 +7,9 @@ JSF 2.2 introduces a new feature named *Resource Library Contracts* which suppor
 
 *contracts* resources files can be placed in */contracts* folder under the web application root or */META-INF/contracts* on classpath.
 
-An example of contracts resources file structure in a web application.
+## Using contracts in a web application
+
+The following is an example of contracts resources structure in a web application.
 
 <pre>
 /contracts
@@ -88,7 +90,7 @@ The content of */contracts/alternative/template.xhtml* is similar, only the css 
 &lt;/html>
 </pre>
 
-In your facelets template file, you can use the *contracts* template directly. NOTE: The template path is */template.xhtml*.
+In your facelets base template, you can use the *contracts* template directly. NOTE: The template path is */template.xhtml*.
 
 <pre>
 &lt;ui:composition xmlns="http://www.w3.org/1999/xhtml"
@@ -107,9 +109,9 @@ In your facelets template file, you can use the *contracts* template directly. N
 &lt;/ui:composition>
 </pre>
 
-In JSF 2.2, a new attribute *contracts* was added to *f:view* which can specify the specified *contracts* name, *default* and *alternative* in this project.
+A new attribute *contracts* is added to *f:view* in JSF 2.2, which can specify the *contracts* name you will use, here the options are *default* and *alternative* in this project.
 
-You can switch to the *contracts* dynamically through a backend bean.
+You can switch between different *contracts* dynamically through a backend bean.
 
 <pre>
 &lt;ui:composition xmlns="http://www.w3.org/1999/xhtml"
@@ -199,7 +201,42 @@ Unfortunately, JSF 2.2 does not support EL as the value of  *contracts* in *face
 
 This could be supported in a future version.
 
-NOTE: In order to demonstrate the usage of *Resources Library Contracts*, I only changed the background  color style in the css file. In the real world application, it could be much difference. For example, you can use different css and layout for before and after login cases.
+## Building a contracts library
+
+Move the *contracts* resources into a standalone Maven module, and refectory the whole project into three Maven modules.
+
+<pre>
+theme-library
+	/theme-client
+	/theme-resources
+</pre>
+
+*theme-library* is a parent POM module, includes two sub modules, *theme-client* and *theme-resources*. 
+
+*theme-resources* is a jar module, including all resources library contracts files.
+
+<pre>
+theme-resources
+	/src
+		/main
+			/resoruces
+				/META-INF
+					/contracts
+						/default
+						/alternative
+</pre>
+
+*theme-client* is a war project, which will apply the *contracts* defined in *theme-resources* module. Include *theme-resources* as a Maven dependency in the pom.xml of *theme-client*.
+
+<pre>
+&lt;dependency>
+            &lt;groupId>com.hantsylabs.example.ee7&lt;/groupId>
+            &lt;artifactId>jsf-theme-resources&lt;/artifactId>
+            &lt;version>1.0-SNAPSHOT&lt;/version>
+&lt;/dependency>
+</pre>
+
+NOTE: In order to demonstrate the usage of *Resources Library Contracts*, I only changed the background color style in the css file. In the real world application, it could be much difference. For example, you can use different css and template layout before and after user is logged in.
 
 Check out the complete codes from my github.com, and play it yourself.
 

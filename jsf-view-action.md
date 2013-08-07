@@ -90,7 +90,7 @@ As you see, there are some difference between view action and *preRenderView* ev
   }
  </pre>
 
-3. By default view action will be executed in *INVOKE_APPLICATION* phase, it has a *immediate* attribute as other actions in JSF, if it is true it can provides a shortcut of the JSF request lifecycle and executes the action method in *APPLY_REQUEST_VALUES* phase.
+3. By default the *view action* will be executed in *INVOKE_APPLICATION* phase, it has a *immediate* attribute as other actions in JSF, if it is true it can provides a shortcut of the JSF request lifecycle and executes the action method in *APPLY_REQUEST_VALUES* phase.
 
 4. view action also provides a *phase* attribute which can specify the JSF phase you are going to execute the action.
 
@@ -115,10 +115,10 @@ Before JSF 2.2, you have some alternatives for the view action.
 
 ## The sample codes
 
-The sample codes is hosted on my github.com account, check out the codes and play it yourself.
+The sample codes are hosted on my github.com account, check out and play it yourself.
 
 [https://github.com/hantsy/ee7-sandbox](https://github.com/hantsy/ee7-sandbox)
 
-I assume you have installed [Glassfish 4](http://glassfish.java.net) and the latest [Oracle Java 7](http://java.oracle.com) and [NetBeans IDE](http://www.netbeans.org) 7.4 which has good Java EE 7 development support.
+I assume you have installed [Glassfish 4](http://glassfish.java.net) and the latest [Oracle Java 7](http://java.oracle.com) and [NetBeans IDE](http://www.netbeans.org) 7.4 which has excellent Java EE 7 development support.
 
-*NOTE: There is a know issue of JSF reference implementation Mojarra 2.2.0, which can not recognize the newest facelet taglib namespace, http://xmlns.jcp.org/jsf. This issue is fixed in Mojarra 2.2.1, you can get a copy from Maven central repository or [Glassfish website](http://www.glassfish.org).*
+*NOTE: There is a known issue in the JSF reference implementation Mojarra 2.2.0, which can not recognize the newest Facelets taglib namespace(http://xmlns.jcp.org/jsf) correctly when using f:viewAction and f:viewParam . This issue is fixed in Mojarra 2.2.1, you can get a new copy from Maven central repository or [Glassfish website](http://glassfish.java.net), and replace the existed one in Glassfish.*
