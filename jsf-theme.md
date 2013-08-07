@@ -1,6 +1,5 @@
 #JSF 2.2: Theme Support#
 
-
 [Richfaces](http://www.jboss.org/projects/richfaces) and [Primefaces](http://www.primefaces.org) have theme support, it is an attractive feature of the skin-able JSF components projects. 
 
 JSF 2.2 introduces a new feature named *Resource Library Contracts* which supports to apply different resources(css and js) and facelets template at runtime.
@@ -213,7 +212,7 @@ theme-library
 
 *theme-library* is a parent POM module, includes two sub modules, *theme-client* and *theme-resources*. 
 
-*theme-resources* is a jar module, including all resources library contracts files.
+*theme-resources* is a jar module, including all *resources library contracts files*.
 
 <pre>
 theme-resources
@@ -223,8 +222,18 @@ theme-resources
 				/META-INF
 					/contracts
 						/default
+							/css
+							template.xhtml
+							javax.faces.contract.xml
 						/alternative
+							/css
+							template.xhtml
+							javax.faces.contract.xml
 </pre>
+
+*javax.faces.contract.xml* is an empty marker file, which is required to identify *resource library contracts* in a jar file.
+
+*NOTE: In the Glassfish 4(Mojarra is upgraded to 2.2.1), I have tried package the resources files with and without an empty javax.faces.contract.xml. If packaging the resources without an empty javax.faces.contract.xml file, the predefined contracts can not be recognized when applying the contract rule in faces-config.xml, but they can be used in Themeswitcher backend bean.*
 
 *theme-client* is a war project, which will apply the *contracts* defined in *theme-resources* module. Include *theme-resources* as a Maven dependency in the pom.xml of *theme-client*.
 
@@ -236,7 +245,9 @@ theme-resources
 &lt;/dependency>
 </pre>
 
-NOTE: In order to demonstrate the usage of *Resources Library Contracts*, I only changed the background color style in the css file. In the real world application, it could be much difference. For example, you can use different css and template layout before and after user is logged in.
+##Sample codes
+
+*NOTE: In order to demonstrate the usage of *Resources Library Contracts*, I only changed the background color style in the css file. In the real world application, it could be much difference. For example, you can use different css and template layout before and after user is logged in.*
 
 Check out the complete codes from my github.com, and play it yourself.
 
