@@ -89,7 +89,7 @@ The content of */contracts/alternative/template.xhtml* is similar, only the css 
 &lt;/html>
 </pre>
 
-In your facelets base template, you can use the *contracts* template directly. NOTE: The template path is */template.xhtml*.
+In your facelets base template, you can use the *contracts* template directly. 
 
 <pre>
 &lt;ui:composition xmlns="http://www.w3.org/1999/xhtml"
@@ -108,7 +108,9 @@ In your facelets base template, you can use the *contracts* template directly. N
 &lt;/ui:composition>
 </pre>
 
-A new attribute *contracts* is added to *f:view* in JSF 2.2, which can specify the *contracts* name you will use, here the options are *default* and *alternative* in this project.
+A new attribute *contracts* is added to *f:view* in JSF 2.2, which can specify the *contracts* name you will use, here the options are *default* and *alternative*.
+
+*NOTE: The template path is /template.xhtml, and there is no any contract prefix needed.*
 
 You can switch between different *contracts* dynamically through a backend bean.
 
