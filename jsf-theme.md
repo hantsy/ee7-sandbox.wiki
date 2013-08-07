@@ -235,8 +235,6 @@ theme-resources
 
 *javax.faces.contract.xml* is an empty marker file, which is required to identify *resource library contracts* in a jar file.
 
-*NOTE: In the Glassfish 4(Mojarra is upgraded to 2.2.1), I have tried package the contracts files with and without an empty javax.faces.contract.xml. If packaging them without the empty javax.faces.contract.xml marker file, the predefined contracts can not be recognized when applying the contract rule in faces-config.xml, but they can be used in Themeswitcher backend bean.*
-
 *theme-client* is a war project, which will apply the *contracts* defined in *theme-resources* module. Include *theme-resources* as a Maven dependency in the pom.xml of *theme-client*.
 
 <pre>
@@ -247,9 +245,11 @@ theme-resources
 &lt;/dependency>
 </pre>
 
+*NOTE: In the Glassfish 4(Mojarra is upgraded to 2.2.1), I have tried package the contracts files with and without an empty javax.faces.contract.xml. If packaging them without the empty javax.faces.contract.xml marker file, the predefined contracts can not be recognized when applying the contract rule in faces-config.xml, but they can be used in Themeswitcher backend bean. It looks a little weird.*
+
 ##Sample codes
 
-*NOTE: In order to demonstrate the usage of *Resources Library Contracts*, I only changed the background color style in the css file. In the real world application, it could be much difference. For example, you can use different css and template layout before and after user is logged in.*
+*NOTE: In order to demonstrate the usage of Resources Library Contracts, I only changed the background color style in the css file. In the real world application, it could be much difference. For example, you can use different css and template layout before and after user is logged in.*
 
 Check out the complete codes from my github.com, and play it yourself.
 
