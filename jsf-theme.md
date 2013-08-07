@@ -198,11 +198,13 @@ Unfortunately, JSF 2.2 does not support EL as the value of  *contracts* in *face
 &lt;/contract-mapping>
 </pre>
 
-This could be supported in a future version.
+This feature is motioned in [jdevelopment.nl website](http://jdevelopment.nl/jsf-22/), and could be supported in a future version.
 
-## Building a contracts library
+## Building a contracts jar
 
-Move the *contracts* resources into a standalone Maven module, and refectory the whole project into three Maven modules.
+Packaging the *resources library contracts* files into a jar file is easy to share the contracts among various projects.
+
+Move the *contracts* resources into a standalone Maven module, and refactor the above war project into three Maven modules.
 
 <pre>
 theme-library
@@ -233,7 +235,7 @@ theme-resources
 
 *javax.faces.contract.xml* is an empty marker file, which is required to identify *resource library contracts* in a jar file.
 
-*NOTE: In the Glassfish 4(Mojarra is upgraded to 2.2.1), I have tried package the resources files with and without an empty javax.faces.contract.xml. If packaging the resources without an empty javax.faces.contract.xml file, the predefined contracts can not be recognized when applying the contract rule in faces-config.xml, but they can be used in Themeswitcher backend bean.*
+*NOTE: In the Glassfish 4(Mojarra is upgraded to 2.2.1), I have tried package the contracts files with and without an empty javax.faces.contract.xml. If packaging them without the empty javax.faces.contract.xml marker file, the predefined contracts can not be recognized when applying the contract rule in faces-config.xml, but they can be used in Themeswitcher backend bean.*
 
 *theme-client* is a war project, which will apply the *contracts* defined in *theme-resources* module. Include *theme-resources* as a Maven dependency in the pom.xml of *theme-client*.
 
