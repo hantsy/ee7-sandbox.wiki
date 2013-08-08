@@ -27,9 +27,9 @@ But unfortunately, the omnifaces solution does not support custom *data-* attrib
 
 In Java EE 7, HTML 5 is the first class citizen. But refactoring all JSF components to add extra input attributes is not a smart decision. JSF 2.2 provided a compromise solution to support HTML 5 input tags.
 
-Through a new namespace(http://xmlns.jcp.org/jsf/passthrough), you can add extra HTML 5 attributes freely to existed JSF input components.
+* Through a new namespace(http://xmlns.jcp.org/jsf/passthrough), you can add extra HTML 5 attributes freely to existed JSF input components.
 
-Alternatively, you can use plain HTML input tags and attributes, and add JSF specific attributes via a new namespace(http://xmlns.jcp.org/jsf).
+* Alternatively, you can use plain HTML input tags and attributes, and add JSF specific attributes via a new namespace(http://xmlns.jcp.org/jsf).
 
 They are called *Passthrough Attributes* and *Passthrough Elements* respectively.
 
@@ -194,12 +194,12 @@ An complete example to demonstrate *Passthrough Elements* feature.
 &lt;/h:form>
 </pre>
 
-*NOTE: In fact, this is really not a new feature. In the old facelets(before JSF 2.0), it supports a jsfcid attribute in plain HTML tags to identify a JSF component. What make me excited is it become standard now.*
+*NOTE: In fact, this is really not a new feature. In the old facelets(before JSF 2.0), it supports a jsfcid attribute in plain HTML tags to identify a JSF component. What make me excited is it becomes standard now.*
 
 
 ##The pain of HTML 5 support in browsers
 
-Currently only [Opera](http://www.opera.com) supports all tags in this post.
+Currently only [Opera](http://www.opera.com) supports all HTML 5 elements in this post.
 
 The following is the result of HTML 5 *required* attribute validation. 
 
@@ -213,7 +213,7 @@ In Firefox, the *range*, *number*, *date* are not rendered as expected, they are
 
 HTML 5 looks beautiful, but the browser support is a little disappointed now.
 
-*NOTE: If *f:ajax* is added in the *h:commandButton* and the form is submit in an ajax way, I found the browser native validation does not work.*
+*NOTE: If f:ajax is added in the *h:commandButton* and the form is submit in ajax way, I found the browser native validation does not work.*
 
 ##Sample codes
 
