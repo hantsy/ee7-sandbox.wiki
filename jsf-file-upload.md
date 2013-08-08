@@ -7,14 +7,14 @@ Or you must write a custom file upload component yourself.
 
 Luckily this long waiting feature was finally added in JSF 2.2.
 
+##An example
+
 In JSF 2.2, the *FacesServlet* is annotated with *@MultipartConfig*, which causes JSF can handle multpart form data correctly.
 
 <pre>
 @MultipartConfig
 public final class FacesServlet implements Servlet {}
 </pre>
-
-##An example
 
 The following is a simple facelets page, which includes a h:form and h:inputFile components.
 
@@ -104,7 +104,7 @@ Update the faceslet page, apply the validtor to the inputFile component.
 
 When the form is submitted, if the file size is greater than 1024 bytes, an error will be displayed near the input file field.
 
-As you see, a small improvement is added to *@FacesValidator*. In JSF 2.2, it is not required to specify a validator name, and a default name is assigned to the validator at runtime according to the classname. The improvement is existed in *@FacesConverter* as well.
+As you see, a small improvement is added to *@FacesValidator*. In JSF 2.2, it is not required to specify a validator id, and a default id will be assigned at runtime according to the validator classname. The improvement is existed in *@FacesConverter* as well.
 
 ##Ajax support
 
@@ -112,16 +112,16 @@ Like other JSF component, JSF inputFile component supports Ajax update.
 
 <pre>
 &lt;h:form enctype="multipart/form-data">
-                 &lt;h:inputFile id="file" value="#{fileUploadBean.file}" >
-                    &lt;f:validator validatorId="fileValidator"/>
-                    &lt;f:ajax execute="@this" render="@form"/>
-                &lt;/h:inputFile>
-                &lt;h:message for="file"/>
-                &lt;h:commandButton value="Upload" action="#{fileUploadBean.upload()}"/>
+	&lt;h:inputFile id="file" value="#{fileUploadBean.file}" >
+		&lt;f:validator validatorId="fileValidator"/>
+		&lt;f:ajax execute="@this" render="@form"/>
+	&lt;/h:inputFile>
+	&lt;h:message for="file"/>
+	&lt;h:commandButton value="Upload" action="#{fileUploadBean.upload()}"/>
 &lt;/h:form>
 </pre>
 
-Update the facelets page, add an ajax event to the *inputFile* component, which causes the validation error displayed instantly when the upload file is chosen.
+Update the facelets page, add an ajax event to the *inputFile* component, which causes the validation error displayed instantly when the uploaded file is chosen.
 
 ## The sample codes
 
