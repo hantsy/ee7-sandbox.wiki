@@ -1,17 +1,17 @@
 #JSF 2.2: HTML5 Support#
 
 
-No doubt HTML 5 is the hottest topic in web application development.
+No doubt HTML 5 is the hottest topic in web development in these years.
 
-Besides adding a series of new elements, HTML 5 improves the form element support, the *type* attribute of *input* element can be *text*, *email*, *number*, *range*, *url*, *date* etc. Ideally, browser could provide native validation for these input elements.(but this feature support is very different between browsers).
+Besides a series of new tags are added, the form element support is also improved. The *type* attribute of *input* element can be *text*, *email*, *number*, *range*, *url*, *date* etc. Ideally, a browser could provide native validation for these input tags.(but this feature support is very different between browsers).
 
 #JSF 2.0
 
-But in JSF 2.0, HTML 5 form element feature can not be rendered corrrectly in the standard JSF input components. For example, *&lt;input type="email"* can not be rendered by *&lt;h:inputText type="email"*. 
+In JSF 2.0, some attributes of HTML 5 form elements can not be rendered correctly in the standard JSF input components. For example, *&lt;input type="email"* can not be rendered by *&lt;h:inputText type="email"*. 
 
-[omnifaces](https://code.google.com/p/omnifaces/) fixes the issues, and it adds basic HTML5 form elements support by a extened  *Html5RenderKitFactory*. 
+[omnifaces](https://code.google.com/p/omnifaces/) fixes the issue, and adds basic HTML5 form elements support by a extened *Html5RenderKitFactory*. 
 
-Declares *Html5RenderKitFactory* in the faces-config.xml.
+What you need to do is declare a *Html5RenderKitFactory* in the  faces-config.xml.
 
 <pre>
 &lt;factory>
@@ -19,21 +19,23 @@ Declares *Html5RenderKitFactory* in the faces-config.xml.
 &lt;/factory>
 </pre>
 
-Now, the  *&lt;h:inputText type="email"* can be rendered as expected. 
+Now, the *&lt;h:inputText type="email"* can be rendered as expected. 
 
-But unfortunately, the omnifaces solution does not support custom *data-* attributes in the form input elements.
+But unfortunately, the omnifaces solution does not support custom *data-* attributes in the HTML 5 form input tags.
 
 ## HTML5 support in JSF 2.2
 
-In Java EE 7, HTML 5 is the first class citizen. But refactoring all JSF components to add extra input attributes is not a smart decision. JSF 2.2 provided a compromise solution to support HTML 5.
+In Java EE 7, HTML 5 is the first class citizen. But refactoring all JSF components to add extra input attributes is not a smart decision. JSF 2.2 provided a compromise solution to support HTML 5 input tags.
 
-You can add extra attributes to existed JSF input components by *Passthrough Attributes*.
+Through a new namespace(http://xmlns.jcp.org/jsf/passthrough), you can add extra HTML 5 attributes freely to existed JSF input components.
 
-And you can also use the plain HTML element as *Passthrough Elements* and add JSF specific attributes in the plain HTML elements.
+Alternatively, you can use plain HTML input tags and attributes, and add JSF specific attributes via a new namespace(http://xmlns.jcp.org/jsf).
+
+They are called *Passthrough Attributes* and *Passthrough Elements* respectively.
 
 ###Passthrough Attributes
 
-JSF 2.2 provides a new facelets taglib namespace for *Passthrough Attributes*.
+JSF 2.2 provides a new facelets taglib namespace to process *Passthrough Attributes*.
 
 <pre>
 xmlns:p="http://xmlns.jcp.org/jsf/passthrough"
@@ -137,17 +139,19 @@ A complete example of *Passthrough Attributes*.
 &lt;/h:panelGroup>
 </pre>
 
-Through the *passthrough* feature in JSF 2.2, you can add any custom attribute to input element, such as the *data-XXX* attribute in Bootstrap framework.  
+Through the *passthrough* feature in JSF 2.2, you can add any custom attribute to input element, such as the *data-XXX* attribute in Bootstrap framework. 
+
+The *Passthrough Attributes* way is very friendly when you migrate the existed JSF application to JSF 2.2 and make it compatible with HTML 5.
 
 ###Passthrough Elements
 
-JSF 2.2 provides another facelets taglib namespace to support *Passthrough Elemnets*.
+JSF 2.2 provides another facelets taglib namespace to support *Passthrough Elements* feature.
 
 <pre>
 xmlns:jsf="http://xmlns.jcp.org/jsf"
 </pre> 
 
-All plain HTML element will be converted to equivalent facelets components.
+All plain HTML element will be treated as equivalent facelets components.
 
 For example.
 
@@ -155,17 +159,17 @@ For example.
 &lt;input jsf:id="text" type="text" jsf:value="#{html5Bean.text}" required="required" placeholder="Type text here..."/>
 </pre>
 
-is equivalent to the *&lt;h:inputText*. All standard attributes of *h:inputText* can be converted automatically. The extra *placeholder* attributes will be keep as it is. 
+is equivalent to the *&lt;h:inputText*. All standard attributes of *h:inputText* in the input tag can be treated automatically. The extra *placeholder* attributes will be keep as it is after it is rendered. 
 
-You can find the complete comparison table between plain HTML and facelets taglib from [Oracle Java EE tutorial](http://docs.oracle.com/javaee/7/tutorial/doc/jsf-facelets009.htm).
+You can find the complete comparison table between plain HTML tags and facelets components from [Oracle Java EE tutorial](http://docs.oracle.com/javaee/7/tutorial/doc/jsf-facelets009.htm).
 
-As described in the Java EE tutorial, you have to mark at least one attribute with *jsf* prefix if you want the input element is processed as JSF components.
+As described in the Java EE tutorial, you have to mark at least one of the attributes with *jsf* prefix as a maker to make the input tag to be processed as a JSF component.
 
-*NOTE: I found I have to add "jsf:" to the value attribute to make it work, or it will throw an exception at runtime. *
+*NOTE: In the above example, I found I have to add "jsf:" to the value attribute to make it work, or it will throw an exception at runtime, even I added a jsf:id in the the input tag already.*
 
-It is simple and stupid, and friendly to the web designer.
+It is simple and stupid, and it is very friendly when you work together with a web designer.
 
-An complete example of the *Passthrough Elements*.
+An complete example to demonstrate *Passthrough Elements* feature.
 
 <pre>
 &lt;h:form prependId="false">
@@ -190,10 +194,12 @@ An complete example of the *Passthrough Elements*.
 &lt;/h:form>
 </pre>
 
+*NOTE: In fact, this is really not a new feature. In the old facelets(before JSF 2.0), it supports a jsfcid attribute in plain HTML tags to identify a JSF component. What make me excited is it become standard now.*
+
 
 ##The pain of HTML 5 support in browsers
 
-Currently only [Opera](http://www.opera.com) supports all elements in this post.
+Currently only [Opera](http://www.opera.com) supports all tags in this post.
 
 The following is the result of HTML 5 *required* attribute validation. 
 
@@ -205,11 +211,12 @@ This is the the whole form displayed in Opera.
 
 In Firefox, the *range*, *number*, *date* are not rendered as expected, they are displayed as plain text input instead.
 
-HTML 5 is beautiful, but the browser support is not good as expected.
+HTML 5 looks beautiful, but the browser support is a little disappointed now.
 
+*NOTE: If *f:ajax* is added in the *h:commandButton* and the form is submit in an ajax way, I found the browser native validation does not work.*
 
 ##Sample codes
 
-Check out the complete codes from my github.com, and play it yourself.
+Check out the complete codes from my Github.com, and play it yourself.
 
 [https://github.com/hantsy/ee7-sandbox](https://github.com/hantsy/ee7-sandbox)
