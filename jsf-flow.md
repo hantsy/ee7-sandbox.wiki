@@ -428,7 +428,7 @@ Personally, the new Faces Flow is neither good nor bad, but I am bitterly disapp
 3. The Java based flow definition(@FlowDefinition and FlowBuilder) is every ugly, just converts the xml tag. It is not fluent APIs at all.
 4. The @FlowScoped bean does not work as the Seam 2 conversation bean.
 
-Personally, I would like stay on Spring Web Flow if use JSF 2.2 in Spring framework based projects. For Java EE 6/7 application, I hope the [Apache DeltaSpike project](http://deltaspike.apache.org) can import *Conversation* features from [Apache MyFaces CODI](http://myfaces.apache.org/extensions/cdi/) as soon as possible.
+Personally, I would like stay on Spring Web Flow if use JSF 2.2 in Spring framework based projects. For Java EE 6/7 application, I hope [Apache DeltaSpike project](http://deltaspike.apache.org) could import *Conversation* feature from [Apache MyFaces CODI](http://myfaces.apache.org/extensions/cdi/) as soon as possible.
 
 ##Sample code
 
