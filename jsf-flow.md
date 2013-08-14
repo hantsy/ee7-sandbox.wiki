@@ -3,7 +3,7 @@
 
 JSF 2.2 introduces a standard *flow* concept. The flow concept have been existed in several web solutions for several years, such as [Spring Web Flow](http://www.springsource.org/webflow) and [Seam 2 page flow](http://www.seamfamework.org).
 
-##A simple example
+##Introduction
 
 The flow definition follows the convention over configuration.
 
@@ -25,21 +25,21 @@ There are two approaches to declare a flow.
  <pre>
  @Produces @FlowDefinition
  public Flow defineFlow(@FlowBuilderParameter FlowBuilder flowBuilder) {
-        String flowId = "flow1";
-        flowBuilder.id("", flowId);
-        flowBuilder.viewNode(flowId, "/" + flowId + "/" + flowId + ".xhtml").markAsStartNode();
-        
-        flowBuilder.returnNode("taskFlowReturn1").
-                fromOutcome("#{flow1Bean.returnValue}");
-        
-        flowBuilder.inboundParameter("param1FromFlow2", "#{flowScope.param1Value}");
-        flowBuilder.inboundParameter("param2FromFlow2", "#{flowScope.param2Value}");
-        
-        flowBuilder.flowCallNode("call2").flowReference("", "flow2").
-                outboundParameter("param1FromFlow1", "param1 flow1 value").
-                outboundParameter("param2FromFlow1", "param2 flow1 value");
+	String flowId = "flow1";
+	flowBuilder.id("", flowId);
+	flowBuilder.viewNode(flowId, "/" + flowId + "/" + flowId + ".xhtml").markAsStartNode();
 
-        return flowBuilder.getFlow();
+	flowBuilder.returnNode("taskFlowReturn1").
+	fromOutcome("#{flow1Bean.returnValue}");
+
+	flowBuilder.inboundParameter("param1FromFlow2", "#{flowScope.param1Value}");
+	flowBuilder.inboundParameter("param2FromFlow2", "#{flowScope.param2Value}");
+
+	flowBuilder.flowCallNode("call2").flowReference("", "flow2").
+	outboundParameter("param1FromFlow1", "param1 flow1 value").
+	outboundParameter("param2FromFlow1", "param2 flow1 value");
+
+	return flowBuilder.getFlow();
  }
  </pre>
 
@@ -49,38 +49,38 @@ There are two approaches to declare a flow.
 
  <pre>
  &lt;faces-config version="2.2" xmlns="http://xmlns.jcp.org/xml/ns/javaee"
-              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-              xsi:schemaLocation="
-              http://xmlns.jcp.org/xml/ns/javaee
-              http://xmlns.jcp.org/xml/ns/javaee/web-facesconfig_2_2.xsd">
+	      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	      xsi:schemaLocation="
+	      http://xmlns.jcp.org/xml/ns/javaee
+	      http://xmlns.jcp.org/xml/ns/javaee/web-facesconfig_2_2.xsd">
 
     &lt;flow-definition id="flow2">
-        &lt;flow-return id="taskFlowReturn1">
-            &lt;from-outcome>#{flow2Bean.returnValue}&lt;/from-outcome>
-        &lt;/flow-return>
+	&lt;flow-return id="taskFlowReturn1">
+	    &lt;from-outcome>#{flow2Bean.returnValue}&lt;/from-outcome>
+	&lt;/flow-return>
 
-        &lt;inbound-parameter>
-            &lt;name>param1FromFlow1&lt;/name>
-            &lt;value>#{flowScope.param1Value}&lt;/value>
-        &lt;/inbound-parameter>
-        &lt;inbound-parameter>
-            &lt;name>param2FromFlow1&lt;/name>
-            &lt;value>#{flowScope.param2Value}&lt;/value>
-        &lt;/inbound-parameter>
+	&lt;inbound-parameter>
+	    &lt;name>param1FromFlow1&lt;/name>
+	    &lt;value>#{flowScope.param1Value}&lt;/value>
+	&lt;/inbound-parameter>
+	&lt;inbound-parameter>
+	    &lt;name>param2FromFlow1&lt;/name>
+	    &lt;value>#{flowScope.param2Value}&lt;/value>
+	&lt;/inbound-parameter>
 
-        &lt;flow-call id="callFlow1">
-            &lt;flow-reference>
-                &lt;flow-id>flow1&lt;/flow-id>
-            &lt;/flow-reference>
-            &lt;outbound-parameter>
-                &lt;name>param1FromFlow2&lt;/name>
-                &lt;value>param1 flow2 value&lt;/value>
-            &lt;/outbound-parameter>
-            &lt;outbound-parameter>
-                &lt;name>param2FromFlow2&lt;/name>
-                &lt;value>param2 flow2 value&lt;/value>
-            &lt;/outbound-parameter>
-        &lt;/flow-call>
+	&lt;flow-call id="callFlow1">
+	    &lt;flow-reference>
+		&lt;flow-id>flow1&lt;/flow-id>
+	    &lt;/flow-reference>
+	    &lt;outbound-parameter>
+		&lt;name>param1FromFlow2&lt;/name>
+		&lt;value>param1 flow2 value&lt;/value>
+	    &lt;/outbound-parameter>
+	    &lt;outbound-parameter>
+		&lt;name>param2FromFlow2&lt;/name>
+		&lt;value>param2 flow2 value&lt;/value>
+	    &lt;/outbound-parameter>
+	&lt;/flow-call>
     &lt;/flow-definition>
  &lt;/faces-config>
  </pre>
@@ -96,6 +96,9 @@ Let's have a look at the basic concept in the flow definition.
 * **inbound-parameter** defines the parameters passed from another flow
 * **outbound-parameter** defines the parameters should be passed to another flow
 * **flow-call** call another flow in the current flow
+* **method-call** execute a method and could perform navigation
+* **view** the regular view document
+* **switch** provides a list of EL as switch cases, and evaluate them one by one, and turn the first node when the evaluation result is `true`, else go to the next switch case.
 
 There is an implicit object named *flowScope*(which indicates the current flow) which can be used as a container to share data through the whole flow.
 
@@ -430,7 +433,7 @@ Personally, the new Faces Flow is neither good nor bad, but I am bitterly disapp
 
 Personally, I would like stay on Spring Web Flow if use JSF 2.2 in Spring framework based projects. For Java EE 6/7 application, I hope [Apache DeltaSpike project](http://deltaspike.apache.org) could import *Conversation* feature from [Apache MyFaces CODI](http://myfaces.apache.org/extensions/cdi/) as soon as possible.
 
-##Sample code
+##Sample codes
 
 Check out the complete codes from my github.com, and play it yourself.
 
