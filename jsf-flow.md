@@ -3,7 +3,7 @@
 
 JSF 2.2 introduces a standard *flow* concept. The flow concept have been existed in several web solutions for several years, such as [Spring Web Flow](http://www.springsource.org/webflow) and [Seam 2 page flow](http://www.seamfamework.org).
 
-##Simple flow
+##A simple example
 
 The flow definition follows the convention over configuration.
 
@@ -141,7 +141,7 @@ The *@FlowScoped* can accept a *value* attribute, it should be the flow name whi
 
 Either *flowScope* or *@FlowScoped* bean, they should be destroyed when leaves the flow.
 
-*I found the none flow command actions did not work when entered a flow, such as  `&lth:commandButton value="/nonFlow"/>` in the above example, it does not work. If it is designated as this, it is terrible in the real projects.*
+*I found the none flow command actions did not work when entered a flow, such as  `<h:commandButton value="/nonFlow"/>` in the above example, it does not work. If it is designated as this, it is terrible in the real projects.*
 
 ## Registration flow: an example
 
@@ -421,14 +421,14 @@ In JBoss Seam 2, the most attractive feature is it's long run conversation. Comp
 4. Support manual flush, and transaction can be committed or rollback int the last exit node.
 5. Support nest conversation which behaves as the subflow in Spring Web Flow.
 
-Personally, the new Faces Flow neither good nor bad, I am a little disappointed about it. JSF export group declares it is inspired by ADF Faces Flow and Spring Web Flow, but it looks it copied the ADF one.
+Personally, the new Faces Flow is neither good nor bad, but I am bitterly disappointed with it. **JSF EG declares it is inspired by ADF Task Flow and Spring Web Flow, but it seems they just copied ADF Task Flow and made it standardized.**
 
-1. The xml based flow-definition elements are tedious and not clear as the Spring Web Flow.
-2. The command action, especially, h:commandButton and h:commandLink became difficult to understand, the *action* value could be implicit outcome, flow name, method call id, flow call id etc.
+1. The elements of the flow definition are tedious and not clear as the Spring Web Flow.
+2. The command action, especially, h:commandButton and h:commandLink became difficult to understand, the *action* value could be an implicit outcome, a flow name, a method call id, a flow call id etc.
 3. The Java based flow definition(@FlowDefinition and FlowBuilder) is every ugly, just converts the xml tag. It is not fluent APIs at all.
 4. The @FlowScoped bean does not work as the Seam 2 conversation bean.
 
-Personally, I would like stay on Spring Web Flow if use JSF 2.2 in Spring framework based projects. And in Java EE application, I hope the [Apache DeltaSpike project](http://deltaspike.apache.org) can import *Conversation* features from [Apache MyFaces CODI](http://myfaces.apache.org/extensions/cdi/) as soon as possible.
+Personally, I would like stay on Spring Web Flow if use JSF 2.2 in Spring framework based projects. For Java EE 6/7 application, I hope the [Apache DeltaSpike project](http://deltaspike.apache.org) can import *Conversation* features from [Apache MyFaces CODI](http://myfaces.apache.org/extensions/cdi/) as soon as possible.
 
 ##Sample code
 
