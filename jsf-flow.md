@@ -7,7 +7,7 @@ JSF 2.2 introduces a standard *flow* concept. The flow concept have been existed
 
 The flow definition follows the convention over configuration.
 
-For example, in order to define a flow named *flow1*, you could create a folder named *flow1* in the web root to group all views in this flow. By default, you must provides a view which name is same to the flow name as start node. In this example, it is *flow1.xhtml*. In order to start the flow, you should specify the value of h:commandButton or h:commandLink as the flow name, it will activate the *Window Context* support(by default it is disabled) and search the matched flow and navigate the start node of the flow.
+For example, in order to define a flow named *flow1*, you could create a folder named *flow1* in the web root to group all views in this flow. By default, you must provide a view which name is same with the flow name as start node. In this example, it is *flow1.xhtml*. In order to start the flow, you should specify the value of h:commandButton or h:commandLink same as the flow name, it will activate the *Window Context* support(by default it is disabled) and search the matched flow and navigate the start node of the flow.
 
 <pre>
 /flow1
@@ -18,9 +18,9 @@ For example, in order to define a flow named *flow1*, you could create a folder 
 
 Besides the view files, another flow description file is required.
 
-There are two approaches to declare a flow.
+There are two approaches to define a flow.
 
-1. Create a CDI @Produces to declare the flow.
+1. Create a CDI bean and use @Produces to produces a Flow.
  
  <pre>
  @Produces @FlowDefinition
@@ -43,7 +43,7 @@ There are two approaches to declare a flow.
  }
  </pre>
 
- *Personally, I can not understand why I have to add a @FlowDefintion with the @Produces on the method and a @FlowBuilderParameter on the argument *FlowBuilder*.
+ *Personally, I can not understand why I have to add a @FlowDefintion annotation with @Produces on the method and a @FlowBuilderParameter annotation on the argument *FlowBuilder*.
 
 2. Create a &lt;flowName>-flow.xml in the flow node folder to describe the flow.
 
@@ -144,7 +144,7 @@ The *@FlowScoped* can accept a *value* attribute, it should be the flow name whi
 
 Either *flowScope* or *@FlowScoped* bean, they should be destroyed when leaves the flow.
 
-*I found the none flow command actions did not work when entered a flow, such as  `<h:commandButton value="/nonFlow"/>` in the above example, it does not work. If it is designated as this, it is terrible in the real projects.*
+*I found all none flow command actions did not work when entered a flow, such as  `<h:commandButton value="/nonFlow"/>` in the above example. If it is designated as expected, it is terrible in the real projects. Imagine there are hundreds of h:commandLink used in a facelets view outside of a flow, when the flow is activated, all none flow links will be blind links. *
 
 ## Registration flow: an example
 
