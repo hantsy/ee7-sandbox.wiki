@@ -202,7 +202,7 @@ Unfortunately, JSF 2.2 does not support EL as the value of  *contracts* in *face
 
 This feature is motioned in [jdevelopment.nl website](http://jdevelopment.nl/jsf-22/), and could be supported in a future version.
 
-## Building a contracts jar
+## Packing contracts resources in a jar
 
 Packaging the *resources library contracts* files into a jar file is easy to share the contracts among various projects.
 

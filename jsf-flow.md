@@ -402,6 +402,71 @@ public class ActivationBean implements Serializable {
 }
 </pre>
 
+##Packaging flow resources in a Jar
+
+Like the *resources*, *resource library contracts*, in JSF 2.2, the flow resources are allowed to be packaged in jar.
+
+Let's refactory the registration example, move the flow resource into the */META-INF/flows* in the jar root.
+
+<pre>
+/META-INF
+	/flows
+		/registration
+			registration.xhtml
+			account.xhtml
+			confirm.xhtml
+		/activation
+			activation.xhtml
+			ok.xhtml
+	faces-config.xml
+	beans.xml
+</pre>
+
+All related classes files are packaged at the same time. A  *beans.xml* in the */META-INF* is required to activate CDI beans. 
+
+Unlike the flows in web application, all flow definitions are moved to *faces-config.xml*. It is a must, or the flows do not work as expected. **Yeah, it is a weird design**.
+
+The content of *faces-config.xml* looks similar with the following.
+
+<pre>
+&lt;?xml version='1.0' encoding='UTF-8'?>
+&lt;faces-config version="2.2"
+              xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-facesconfig_2_2.xsd">
+    &lt;lifecycle>
+        &lt;phase-listener>com.hantsylabs.example.ee7.jsf.DebugPhaseListener&lt;/phase-listener>
+    &lt;/lifecycle>
+    
+    &lt;flow-definition id="registration">
+        &lt;flow-return id="taskFlowReturn1">
+            &lt;from-outcome>#{registrationBean.returnValue}&lt;/from-outcome>
+        &lt;/flow-return>
+
+        &lt;flow-call id="callActivationFlow">
+            &lt;flow-reference>
+                &lt;flow-id>activation&lt;/flow-id>
+            &lt;/flow-reference>
+            &lt;outbound-parameter>
+                &lt;name>email&lt;/name>
+                &lt;value>#{registrationBean.user.email}&lt;/value>
+            &lt;/outbound-parameter>
+        &lt;/flow-call>
+    &lt;/flow-definition>
+    &lt;flow-definition id="activation">
+        &lt;inbound-parameter>
+            &lt;name>email&lt;/name>
+            &lt;value>#{activationBean.email}&lt;/value>
+        &lt;/inbound-parameter>
+        &lt;flow-return id="taskFlowReturn1">
+            &lt;from-outcome>#{activationBean.returnValue}&lt;/from-outcome>
+        &lt;/flow-return>
+    &lt;/flow-definition>
+&lt;/faces-config>
+</pre>
+
+In fact, I do not think the flows in a jar is useful in the real projects, it is difficult to be reused as *resources*.
+
 ## Summary
 
 I have used [Spring Web Flow](http://www.springsource.org/webflow) and [Seam 2 page flow](http://www.seamfamework.org) in projects.
@@ -413,25 +478,25 @@ Compare the new JSF 2.2 Faces Flow and Spring Web Flow, Faces Flow lacks lots of
 1. Spring Web Flow provides extended persistence support in the whole flow, so you never worry about the LazyInitializationException thrown by Hibernate.
 2. Spring Web Flow supports events on enter and exit point in every node.
 3. Spring Web Flow supports Ajax, thus the page fragment can participate into the flow.
-4. Spring Web Flow supports subflows in the main flow, and allow you share the data state between flows directly, the inbound-parameter/outbound-parameter in the Faces Flow is very stupid and ugly.
-5. Spring Web Flow is designated to remove any backend beans, and use flow to hold the data, and use stateless Spring bean to sync data with database. 
+4. Spring Web Flow supports subflows in the main flow, and allows you share the data state between flows directly. The inbound-parameter/outbound-parameter in the Faces Flow is very stupid and ugly.
+5. Spring Web Flow is designated to remove any backend beans, and use flow to hold the state, and use stateless Spring bean to sync data with database. 
 
 In JBoss Seam 2, the most attractive feature is it's long run conversation. Compare Faces Flow, it has some advantage.
 
 1. *@Begin* and *@End* are provided to declare the boundaries of a conversation, no need extra flow definition.
 2. Multi propagate types are provided to enter a conversation, such as *new*, *nest*, *join* etc.
 3. Conversation scoped persistence is provided, so you never worry about the classic LazyInitializationException in the conversation scope.
-4. Support manual flush, and transaction can be committed or rollback int the last exit node.
-5. Support nest conversation which behaves as the subflow in Spring Web Flow.
+4. It supports manual flush, and transaction can be committed or rollback int the last exit node.
+5. It supports nested conversation which behaves as the subflow in Spring Web Flow.
 
-Personally, the new Faces Flow is neither good nor bad, but I am bitterly disappointed with it. **JSF EG declares it is inspired by ADF Task Flow and Spring Web Flow, but it seems they just copied ADF Task Flow and made it standardized.**
+Personally, the new Faces Flow is neither good nor bad, and I am bitterly disappointed with it. **JSF EG declared it was inspired by ADF Task Flow and Spring Web Flow, but it seems they have just copied ADF Task Flow and made it standardized.**
 
 1. The elements of the flow definition are tedious and not clear as the Spring Web Flow.
 2. The command action, especially, h:commandButton and h:commandLink became difficult to understand, the *action* value could be an implicit outcome, a flow name, a method call id, a flow call id etc.
-3. The Java based flow definition(@FlowDefinition and FlowBuilder) is every ugly, just converts the xml tag. It is not fluent APIs at all.
-4. The @FlowScoped bean does not work as the Seam 2 conversation bean.
+3. The Java based flow definition(@FlowDefinition and FlowBuilder) is every ugly, just converts the xml tag. It is not fluent API at all.
+4. The @FlowScoped bean does not work as the Seam 2 conversation scoped bean and can not group the facelets views freely without a flow definition as Seam 2.
 
-Personally, I would like stay on Spring Web Flow if use JSF 2.2 in Spring framework based projects. For Java EE 6/7 application, I hope [Apache DeltaSpike project](http://deltaspike.apache.org) could import *Conversation* feature from [Apache MyFaces CODI](http://myfaces.apache.org/extensions/cdi/) as soon as possible.
+Personally, I would like stay on Spring Web Flow if JSF 2.2 is chosen in Spring based projects. For Java EE 6/7 application, I hope [Apache DeltaSpike project](http://deltaspike.apache.org) could import *Conversation* feature from [Apache MyFaces CODI](http://myfaces.apache.org/extensions/cdi/) as soon as possible.
 
 ##Sample codes
 
