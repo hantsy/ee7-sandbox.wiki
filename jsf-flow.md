@@ -3,7 +3,7 @@
 
 JSF 2.2 introduces a standard *flow* concept. The flow concept have been existed in several web solutions for several years, such as [Spring Web Flow](http://www.springsource.org/webflow) and [Seam 2 page flow](http://www.seamfamework.org).
 
-##Introduction
+##An introduction
 
 The flow definition follows the convention over configuration.
 
@@ -16,11 +16,11 @@ For example, in order to define a flow named *flow1*, you could create a folder 
 	/flow1b.xhtml
 </pre>
 
-Besides the view files, another flow description file is required.
+Besides the view files, a related flow description is required.
 
 There are two approaches to define a flow.
 
-1. Create a CDI bean and use @Produces to produces a Flow.
+1. Create a CDI bean and use *@Produces* to produces a *Flow*.
  
  <pre>
  @Produces @FlowDefinition
@@ -117,7 +117,7 @@ For example, the value of the *h:inputText* component can be put into the *flowS
 &lt;/h:form>
 </pre>
 
-And the next view, the input value can be fetched from EL *#{flowScope.value}*.
+And in the next view, the input value can be fetched from EL *#{flowScope.value}*.
 
 <pre>
 &lt;p>value: #{flowScope.value}&lt;/p>
@@ -140,11 +140,11 @@ public class Flow1Bean implements Serializable {
 }
 </pre>
 
-The *@FlowScoped* can accept a *value* attribute, it should be the flow name which it will be used in.
+The *@FlowScoped* bean accepts a *value* attribute, it should be the flow name which it will be used in.
 
 Either *flowScope* or *@FlowScoped* bean, they should be destroyed when leaves the flow.
 
-*I found all none flow command actions did not work when entered a flow, such as  `<h:commandButton value="/nonFlow"/>` in the above example. If it is designated as expected, it is terrible in the real projects. Imagine there are hundreds of h:commandLink used in a facelets view outside of a flow, when the flow is activated, all none flow links will be blind links. *
+*I found all none flow command actions did not work when entered a flow, such as  `<h:commandButton value="/nonFlow"/>` in the above example. If it is designated as expected, it is terrible in the real projects. Imagine there are hundreds of h:commandLink used in a facelets view outside of a flow, when the flow is activated, all none flow links will be blind links.*
 
 ## Registration flow: an example
 
