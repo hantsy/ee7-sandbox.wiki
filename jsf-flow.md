@@ -404,9 +404,9 @@ public class ActivationBean implements Serializable {
 
 ##Packaging flow resources in a Jar
 
-Like the *resources*, *resource library contracts*, in JSF 2.2, the flow resources are allowed to be packaged in jar.
+Like the *resources*, *resource library contracts*, in JSF 2.2, the flow resources are allowed to be packaged in a jar.
 
-Let's refactory the registration example, move the flow resource into the */META-INF/flows* in the jar root.
+Let's refactory the registration example. Move the flow resource into the */META-INF/flows* in the jar root.
 
 <pre>
 /META-INF
@@ -422,9 +422,9 @@ Let's refactory the registration example, move the flow resource into the */META
 	beans.xml
 </pre>
 
-All related classes files are packaged at the same time. A  *beans.xml* in the */META-INF* is required to activate CDI beans. 
+All related classes files are also packaged in the jar. A  *beans.xml* in the */META-INF* folder is required to activate CDI beans. 
 
-Unlike the flows in web application, all flow definitions are moved to *faces-config.xml*. It is a must, or the flows do not work as expected. **Yeah, it is a weird design**.
+Unlike the flows in web application, all flow definitions are moved to *faces-config.xml*. It is a must, or the flows do not work as expected. **Yeah, it is a weird design. Scanning the flow definition files in the /META-INF/flows is so difficult?**.
 
 The content of *faces-config.xml* looks similar with the following.
 
@@ -465,13 +465,13 @@ The content of *faces-config.xml* looks similar with the following.
 &lt;/faces-config>
 </pre>
 
-In fact, I do not think the flows in a jar is useful in the real projects, it is difficult to be reused as *resources*.
+In fact, I do not think the flows packaged in a jar is useful in the real projects, it is every difficult to be reused as *resources*.
 
 ## Summary
 
-I have used [Spring Web Flow](http://www.springsource.org/webflow) and [Seam 2 page flow](http://www.seamfamework.org) in projects.
+I have used [Spring Web Flow](http://www.springsource.org/webflow) and [Seam 2 page flow](http://www.seamfamework.org) in before projects.
 
-Spring Web Flow support Spring MVC and JSF, the flow definition is written in XML format. JBoss Seam 2 provides JBoss JBPM 3 based page flow(XML format) and long run conversation bean centered flow.
+Spring Web Flow supports Spring MVC and JSF, the flow definition is written in XML format. JBoss Seam 2 provides JBoss JBPM 3 based page flow(XML format) and long run conversation bean, I like the later.
 
 Compare the new JSF 2.2 Faces Flow and Spring Web Flow, Faces Flow lacks lots of features provided in Spring Web Flow.
 
@@ -494,7 +494,7 @@ Personally, the new Faces Flow is neither good nor bad, and I am bitterly disapp
 1. The elements of the flow definition are tedious and not clear as the Spring Web Flow.
 2. The command action, especially, h:commandButton and h:commandLink became difficult to understand, the *action* value could be an implicit outcome, a flow name, a method call id, a flow call id etc.
 3. The Java based flow definition(@FlowDefinition and FlowBuilder) is every ugly, just converts the xml tag. It is not fluent API at all.
-4. The @FlowScoped bean does not work as the Seam 2 conversation scoped bean and can not group the facelets views freely without a flow definition as Seam 2.
+4. The @FlowScoped bean does not work as the Seam 2 conversation scoped bean and can not group the facelets views freely without a flow definition.
 
 Personally, I would like stay on Spring Web Flow if JSF 2.2 is chosen in Spring based projects. For Java EE 6/7 application, I hope [Apache DeltaSpike project](http://deltaspike.apache.org) could import *Conversation* feature from [Apache MyFaces CODI](http://myfaces.apache.org/extensions/cdi/) as soon as possible.
 
