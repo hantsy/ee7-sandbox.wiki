@@ -144,7 +144,9 @@ The *@FlowScoped* bean accepts a *value* attribute, it should be the flow name w
 
 Either *flowScope* or *@FlowScoped* bean, they should be destroyed when leaves the flow.
 
-*I found all none flow command actions did not work when entered a flow, such as  `<h:commandButton value="/nonFlow"/>` in the above example. If it is designated as expected, it is terrible in the real projects. Imagine there are hundreds of h:commandLink used in a facelets view outside of a flow, when the flow is activated, all none flow links will be blind links.*
+*I found all none flow command actions did not work when entered a flow, such as  `<h:commandButton value="/nonFlow"/>` in the above example. If it is designated as expected, it is terrible in the real projects. Imagine there are hundreds of h:commandLink used in a facelets view outside of a flow, when the flow is activated, all none flow links will be blind links.* 
+
+**I reported this as an issue, but it was rejected by JSF Team immediately, after a long and difficult communication with the JSF guys, it is finally marked as a bug and had been fixed in the Majorra 2.2.3.**
 
 ## Registration flow: an example
 
