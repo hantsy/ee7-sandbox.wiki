@@ -465,7 +465,7 @@ The content of *faces-config.xml* looks similar with the following.
 &lt;/faces-config>
 </pre>
 
-In fact, I do not think the flows packaged in a jar is useful in the real projects, it is every difficult to be reused as *resources*.
+In fact, I do not think the flows packaged in a jar is useful in the real projects, it is very difficult to be reused as *resources*.
 
 ## Summary
 
