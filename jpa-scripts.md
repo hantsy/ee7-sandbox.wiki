@@ -135,7 +135,7 @@ Try it yourself
 
 ## Summary
 
-This feature is good, but it lack a equivalent action to Hibernate *update* strategy. And the naming of these properties is very bad, I have to research the JPA documentation to differentiate their usage.
+This feature is good, but it lack an equivalent action to Hibernate *update* strategy. And the naming of these properties is very bad, I have to research the JPA document to differentiate their usage.
 
 The sample codes are hosted on my github.com account, check out and play it yourself.
 
