@@ -1,12 +1,12 @@
 # JPA 2.1: Attribute Converter
 
-If you are using Hibernate, and want a customized type is supported in  your Entity class, you could write a custom Hibernate Type.
+If you are using Hibernate, and want a customized type is supported in  your Entity class, you could have to write a custom Hibernate Type.
 
 JPA 2.1 brings a new feature named attribute converter, which can help you convert your custom class type to JPA supported type.
 
-Reuse the `Post` entity class as example.
-
 ## Create an Entity 
+
+Reuse the `Post` entity class as example.
 
 <pre>
 @Entity
@@ -28,17 +28,18 @@ public class Post implements Serializable {
     @Column(name="CREATED")
     private Date created;
 
-	@Column(name="TAGS")
-    private List<String> tags=new ArrayList<>();
+    @Column(name="TAGS")
+    private List&lt;String> tags=new ArrayList&lt;>();
 }
 </pre>
 
 
 ## Create an attribute converter
 
-A new property *tags* is added, I want to use store tags list in to one column.
+In this example, we try to store the tags property into one column instead of an external table.
 
-Create an attribute converter.
+
+Create an attribute converter, it should be annotated with `@Converter` and implements `AttributeConverter` interface.
 
 <pre>
 @Converter
@@ -64,7 +65,7 @@ public class ListToStringConveter implements AttributeConverter&lt;List&lt;Strin
 }
 </pre>
 
-It is easy to understand, the tags property will be converted into a comma based string when store it into database, and tags property will be converted into a List when fetch it from database.
+It is easy to understand, the tags property will be converted into a comma based string when it is stored into database, and tags field value of *POSTS* table will be converted into a List when it is fetched from database.
 
 ## Apply Converter
 
@@ -77,7 +78,7 @@ public class ListToStringConveter implements AttributeConverter&lt;List&lt;Strin
 
 It is dangerous in a real world project when there are some List you do not want to be converted.
 
-Luckily, you can apply it on the property via  `@Convert` annotation.
+Alternatively, you can apply it on the property via a `@Convert` annotation.
 
 <pre>
 @Column(name="TAGS")
@@ -117,4 +118,4 @@ When you run the project(jpa-converter) on Glassfish 4.0 and you could get an ex
 java.lang.RuntimeException: unable to create policy context directory.
 </pre>
 
-This is a known issue of Glassfish 4.0, the fix should be included in the next release. I am using an [Nightly version](http://dlc.sun.com.edgesuite.net/glassfish/4.0.1/) to overcome this barrier.
+There is a known issue in Glassfish 4.0, the fix should be included in the next release. I am using a [Nightly version](http://dlc.sun.com.edgesuite.net/glassfish/4.0.1/) to overcome this barrier temporarily.
