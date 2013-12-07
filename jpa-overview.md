@@ -11,6 +11,7 @@ I have written some posts to introduce them one by one.
 * [Synchronized Persistence Contexts](https://github.com/hantsy/ee7-sandbox/wiki/jpa-unsynchronized)
 * [Treat](https://github.com/hantsy/ee7-sandbox/wiki/jpa-treat)
 * [CDI support](https://github.com/hantsy/ee7-sandbox/wiki/jpa-cdi)
+* [Programmatic Named Queries](https://github.com/hantsy/ee7-sandbox/wiki/jpa-programmatic-nq)
 
 
 JPA 2.1 also includes some RDBMS improvements, such as supports **Store Procedure**, and adds **function** in JPQL. I am not a big fan of RDBMS,  so these are not so attractive for me.

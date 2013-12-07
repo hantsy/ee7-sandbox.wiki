@@ -2,7 +2,7 @@
 
 In JPA 2.0 or the early version, you can not `@Inject` a CDI bean into JPA facilities. 
 
-Utilize with Apache CODI or JBoss Seam 3, `@Inject` is supported in  **Entity Listener** classes.
+Utilize Apache CODI or JBoss Seam 3, `@Inject` could be supported in  **Entity Listener** classes.
 
 Luckily, JPA 2.1 bring native CDI support.
 
@@ -36,7 +36,7 @@ public class PostListener {
 }
 </pre>
 
-In this example, a CDI managed `Logger` bean war injected into `PostListener` and was use for tracking the persisting and updating of the `Post`entity.
+In this example, a CDI managed bean `Logger` is injected into `PostListener` and is use for tracking the persisting and updating of the `Post`entity.
 
 <pre>
 @EntityListeners(PostListener.class)
@@ -45,7 +45,7 @@ public class Post implements Serializable {...}
 
 In the `Post` entity class, apply this EntityListener. When run this project on Glassfish 4, the related log will be displayed in the NetBeans Console view.
 
-But unfortunately, when you try to add the same lifecycle callbacks in the `@Entity` class, the `@Inject` annotation does not work, neither in the new introduced `@Converter` class.
+But unfortunately, when you try to add the same lifecycle callbacks in the `@Entity` class, the `@Inject` annotation does not work, neither in the new introduced `@Converter`.
 
 The sample codes are hosted on my github.com account, check out and play it yourself.
 
