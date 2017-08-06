@@ -9,7 +9,7 @@ Welcome to the ee7-sandbox wiki!
 * [HTML5](https://github.com/hantsy/ee7-sandbox/wiki/jsf-html5)
 * [Faces Flow](https://github.com/hantsy/ee7-sandbox/wiki/jsf-flow)
 
-##JPA 2.1
+## JPA 2.1
 
 * [Schema generation scripts configuration](https://github.com/hantsy/ee7-sandbox/wiki/jpa-scripts)
 * [Attribute Converter](https://github.com/hantsy/ee7-sandbox/wiki/jpa-converter)
